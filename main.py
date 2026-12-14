@@ -44,11 +44,11 @@ def format_constraint_details(constraints, variables):
         operator = constraint["operator"]
         detail = f"{index}. Used {format_number(used)} {operator} {format_number(rhs)}"
 
-        if operator == "<=":
+        if operator in ("<", "<="):
             slack = rhs - used
             binding = abs(slack) <= tolerance
             detail += f"; slack = {format_number(slack)}"
-        elif operator == ">=":
+        elif operator in (">", ">="):
             surplus = used - rhs
             binding = abs(surplus) <= tolerance
             detail += f"; surplus = {format_number(surplus)}"
@@ -247,7 +247,7 @@ class SolverWindow:
             entry.insert(0, previous_values[index] if previous_values and index < len(previous_values) else "0")
             entry.bind("<KeyRelease>", lambda _event: self.update_model())
             row["coefficients"].append(entry)
-        row["operator"] = ttk.Combobox(fields, values=["<=", ">=", "="], state="readonly", width=4)
+        row["operator"] = ttk.Combobox(fields, values=["<", "<=", ">", ">=", "="], state="readonly", width=4)
         row["operator"].set(row.get("operator_value", "<="))
         row["operator"].pack(side="left", padx=4)
         row["operator"].bind("<<ComboboxSelected>>", lambda _event: self.update_model())
@@ -292,8 +292,8 @@ class SolverWindow:
                 coefficients.append(read_number(entry.get().strip(),
                                                 f"Constraint {row_index}, coefficient for X{variable_index}"))
             operator = row["operator"].get().strip()
-            if operator not in ("<=", ">=", "="):
-                raise ValueError(f"Choose <=, >=, or = for constraint {row_index}.")
+            if operator not in ("<", "<=", ">", ">=", "="):
+                raise ValueError(f"Choose <, <=, >, >=, or = for constraint {row_index}.")
             rhs = read_number(row["rhs"].get().strip(), f"Right-hand side for constraint {row_index}")
             constraints.append({"coefficients": coefficients, "operator": operator, "rhs": rhs})
         bounds = []

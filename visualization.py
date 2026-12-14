@@ -37,9 +37,9 @@ def create_two_variable_plot(objective, direction, constraints, bounds, solution
         rhs = constraint["rhs"]
         operator = constraint["operator"]
         left = a * grid_x + b * grid_y
-        if operator == "<=":
+        if operator in ("<", "<="):
             feasible &= left <= rhs + 1e-9
-        elif operator == ">=":
+        elif operator in (">", ">="):
             feasible &= left >= rhs - 1e-9
         else:
             feasible &= np.abs(left - rhs) <= max(abs(rhs) * 0.015, 0.03)
@@ -103,9 +103,9 @@ def create_three_variable_plot(direction, constraints, bounds, solution):
         a, b, c = constraint["coefficients"]
         left = a * grid_x + b * grid_y + c * grid_z
         rhs = constraint["rhs"]
-        if constraint["operator"] == "<=":
+        if constraint["operator"] in ("<", "<="):
             feasible &= left <= rhs + 1e-9
-        elif constraint["operator"] == ">=":
+        elif constraint["operator"] in (">", ">="):
             feasible &= left >= rhs - 1e-9
         else:
             feasible &= np.abs(left - rhs) <= max(abs(rhs) * 0.025, 0.05)

@@ -18,10 +18,14 @@ def solve_linear_program(objective, direction, constraints, bounds):
         coefficients = list(constraint["coefficients"])
         operator = constraint["operator"]
         rhs = constraint["rhs"]
-        if operator == "<=":
+        if operator in ("<", "<="):
+            if operator == "<":
+                rhs -= 1e-9 * max(1.0, abs(rhs))
             less_equal_rows.append(coefficients)
             less_equal_rhs.append(rhs)
-        elif operator == ">=":
+        elif operator in (">", ">="):
+            if operator == ">":
+                rhs += 1e-9 * max(1.0, abs(rhs))
             # linprog accepts <= rows, so reverse both sides.
             less_equal_rows.append([-value for value in coefficients])
             less_equal_rhs.append(-rhs)
