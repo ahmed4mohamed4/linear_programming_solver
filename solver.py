@@ -1,6 +1,6 @@
 """Small, readable helpers for building and solving linear programs."""
 
-from scipy.optimize import linprog
+from scipy.optimize import linprog #type:ignore
 
 
 def solve_linear_program(objective, direction, constraints, bounds):
